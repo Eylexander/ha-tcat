@@ -15,7 +15,7 @@ def at(*args):
     return datetime(*args, tzinfo=TZ)
 
 
-def times(now=NOW, live=b"", stop="BETA|0", walk=0, count=5):
+def times(now=NOW, live=trip_updates(), stop="BETA|0", walk=0, count=5):
     deps = departures(G, G.runs("R1", stop), parse_trip_updates(live), now, walk, count)
     return [d.time.strftime("%d %H:%M") for d in deps], deps
 

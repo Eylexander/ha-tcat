@@ -20,7 +20,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: TcatConfigEntry,
 
 class NextBus(CoordinatorEntity[TcatCoordinator], SensorEntity):
     _attr_has_entity_name = True
-    _attr_attribution = "Données TCAT / Troyes Champagne Métropole, Licence Ouverte"
+    _attr_attribution = "Données TCAT / Troyes Champagne Métropole, via transport.data.gouv.fr (ODbL)"
 
     def __init__(self, coordinator: TcatCoordinator, kind: str) -> None:
         super().__init__(coordinator)
