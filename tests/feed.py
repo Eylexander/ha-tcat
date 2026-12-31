@@ -1,6 +1,7 @@
 """A tiny TCAT-like network for the tests: line 1, ALPHA → BETA → ÉGLISE and back, every day."""
 import io
 import zipfile
+from datetime import UTC, datetime
 
 FILES = {
     "agency.txt": "agency_id,agency_name,agency_url,agency_timezone\nTCAT,TCAT,https://tcat.fr/,Europe/Paris\n",
@@ -51,12 +52,12 @@ def pb(*fields) -> bytes:
     return out
 
 
-def trip_updates(*updates) -> bytes:
-    """updates: (trip_id, canceled, [(seq, skipped, time or None, delay or None)])"""
+def trip_updates(*updates, at=datetime(2026, 10, 16, 5, 55, tzinfo=UTC)) -> bytes:
+    """updates: (trip_id, canceled, [(seq, skipped, time or None, delay or None)]); at: when TCAT produced the feed"""
     entities = []
     for trip_id, canceled, stops in updates:
         stus = [(2, pb((1, seq), (5, 1 if skipped else 0),
                        (3, pb(*([(2, t)] if t is not None else []), *([(1, d)] if d is not None else []))))) for seq, skipped, t, d in stops]
         tu = pb((1, pb((1, trip_id), (4, 3 if canceled else 0))), *stus)
         entities.append((2, pb((1, trip_id), (3, tu))))
-    return pb((1, pb((1, "2.0"))), *entities)
+    return pb((1, pb((1, "2.0"), (3, int(at.timestamp())))), *entities)

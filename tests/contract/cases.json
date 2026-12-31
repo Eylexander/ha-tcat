@@ -1,0 +1,1468 @@
+{
+	"departures": [
+		{
+			"name": "timetable: both platforms, both directions, hidden lines and pickup_type 1 left out",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 24,
+			"tripUpdates": null,
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:10:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "NIGHT",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-17T00:40:00+02:00",
+					"time": "2026-10-17T00:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "EARLY",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-17T02:20:00+02:00",
+					"time": "2026-10-17T02:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "timetable: nobody boards at the terminus",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "D1",
+			"hours": 4,
+			"tripUpdates": null,
+			"expected": [
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:00:00+02:00",
+					"time": "2026-10-16T09:00:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "filter: line",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:A",
+			"line": "R10",
+			"hours": 24,
+			"tripUpdates": null,
+			"expected": [
+				{
+					"trip": "W1",
+					"line": "R10",
+					"direction": "0",
+					"terminus": "Église Saint-Rémy",
+					"scheduled": "2026-10-16T12:00:00+02:00",
+					"time": "2026-10-16T12:00:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "filter: direction",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"direction": "1",
+			"tripUpdates": null,
+			"expected": [
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "filter: limit",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"limit": 1,
+			"tripUpdates": null,
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:10:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "window: a bus stays listed 30 s",
+			"now": "2026-10-16T08:10:30+02:00",
+			"stop": "S:B",
+			"hours": 1,
+			"tripUpdates": null,
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:10:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "window: then it is gone",
+			"now": "2026-10-16T08:10:31+02:00",
+			"stop": "S:B",
+			"hours": 1,
+			"tripUpdates": null,
+			"expected": [
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "service day: yesterday evening’s trip, after midnight",
+			"now": "2026-10-17T00:35:00+02:00",
+			"stop": "S:B",
+			"hours": 1,
+			"tripUpdates": null,
+			"expected": [
+				{
+					"trip": "NIGHT",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-17T00:40:00+02:00",
+					"time": "2026-10-17T00:40:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "service day: no direction_id, the terminus is the direction; a service that only has added dates",
+			"now": "2026-10-17T10:00:00+02:00",
+			"stop": "S:A",
+			"tripUpdates": null,
+			"expected": [
+				{
+					"trip": "O1",
+					"line": "RN",
+					"direction": "BETA",
+					"terminus": "BETA",
+					"scheduled": "2026-10-17T14:00:00+02:00",
+					"time": "2026-10-17T14:00:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "service day: removed on 25 December",
+			"now": "2026-12-25T07:00:00+01:00",
+			"stop": "S:B",
+			"tripUpdates": null,
+			"expected": []
+		},
+		{
+			"name": "clock change: 25 October, back to winter time",
+			"now": "2026-10-25T01:00:00+02:00",
+			"stop": "S:B",
+			"hours": 9,
+			"limit": 2,
+			"tripUpdates": null,
+			"expected": [
+				{
+					"trip": "EARLY",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-25T02:20:00+01:00",
+					"time": "2026-10-25T02:20:00+01:00",
+					"delay": null
+				},
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-25T08:10:00+01:00",
+					"time": "2026-10-25T08:10:00+01:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "clock change: 28 March, summer time starts",
+			"now": "2027-03-28T00:30:00+01:00",
+			"stop": "S:B",
+			"hours": 8,
+			"limit": 3,
+			"tripUpdates": null,
+			"expected": [
+				{
+					"trip": "NIGHT",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2027-03-28T00:40:00+01:00",
+					"time": "2027-03-28T00:40:00+01:00",
+					"delay": null
+				},
+				{
+					"trip": "EARLY",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2027-03-28T01:20:00+01:00",
+					"time": "2027-03-28T01:20:00+01:00",
+					"delay": null
+				},
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2027-03-28T08:10:00+02:00",
+					"time": "2027-03-28T08:10:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: the stop’s own time",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/own-time.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:12:30+02:00",
+					"delay": 150
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: the stop’s own delay, early",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/own-delay.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:09:00+02:00",
+					"delay": -60
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: an earlier stop’s delay carries on, the closest one wins",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/carried.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:12:00+02:00",
+					"delay": 120
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: the whole trip’s delay, when no stop says anything",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/trip-delay.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:11:30+02:00",
+					"delay": 90
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: the departure, else the arrival, never a mix",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/departure-first.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:11:00+02:00",
+					"delay": 60
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: the arrival, alone",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/arrival-only.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:11:40+02:00",
+					"delay": 100
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: a time shared by several stops is a placeholder",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/placeholder.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:10:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: a placeholder’s delay still counts",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/placeholder-delay.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:10:45+02:00",
+					"delay": 45
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: canceled",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/canceled.pb",
+			"expected": [
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: stop skipped",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/skipped.pb",
+			"expected": [
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: only later stops listed, the bus has passed",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/passed.pb",
+			"expected": [
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: passed, with a detour stop (stop_sequence 0) in the update",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/passed-detour.pb",
+			"expected": [
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: a detour stop’s delay does not carry on",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/detour-delay.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:11:00+02:00",
+					"delay": 60
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: a deleted entity is ignored",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/deleted.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:10:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: a feed 5 minutes old still counts",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/old-5min.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:11:00+02:00",
+					"delay": 60
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: older than 5 minutes, back to the timetable",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/too-old.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:10:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: a late bus is still listed after its scheduled time",
+			"now": "2026-10-16T08:29:00+02:00",
+			"stop": "S:B",
+			"hours": 2,
+			"tripUpdates": "live/late.pb",
+			"expected": [
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:30:00+02:00",
+					"delay": 1200
+				},
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T3",
+					"line": "R1",
+					"direction": "1",
+					"terminus": "ALPHA",
+					"scheduled": "2026-10-16T09:20:00+02:00",
+					"time": "2026-10-16T09:20:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: only the run within 3 h of now is concerned",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:A",
+			"direction": "0",
+			"line": "R1",
+			"hours": 24,
+			"tripUpdates": "live/nearest-run.pb",
+			"expected": [
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:30:00+02:00",
+					"time": "2026-10-16T08:30:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "NIGHT",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-17T00:30:00+02:00",
+					"time": "2026-10-17T00:30:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "EARLY",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-17T02:10:00+02:00",
+					"time": "2026-10-17T02:10:00+02:00",
+					"delay": null
+				}
+			]
+		},
+		{
+			"name": "live: sorted by expected time, not by schedule",
+			"now": "2026-10-16T07:55:00+02:00",
+			"stop": "S:B",
+			"hours": 1,
+			"tripUpdates": "live/overtaken.pb",
+			"expected": [
+				{
+					"trip": "T2",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:40:00+02:00",
+					"time": "2026-10-16T08:40:00+02:00",
+					"delay": null
+				},
+				{
+					"trip": "T1 : am",
+					"line": "R1",
+					"direction": "0",
+					"terminus": "L’ŒUVRE",
+					"scheduled": "2026-10-16T08:10:00+02:00",
+					"time": "2026-10-16T08:45:00+02:00",
+					"delay": 2100
+				}
+			]
+		}
+	],
+	"responses": {
+		"now": "2026-10-16T08:05:10+02:00",
+		"tripUpdates": "live/api-trip-updates.pb",
+		"vehicles": "live/api-vehicles.pb",
+		"alerts": "live/api-alerts.pb",
+		"requests": [
+			{
+				"path": "/lines",
+				"status": 200,
+				"body": {
+					"lines": [
+						{
+							"id": "R1",
+							"name": "1",
+							"longName": "ALPHA - ŒUVRE",
+							"color": "#F29400",
+							"textColor": "#000000",
+							"onDemand": false
+						},
+						{
+							"id": "R10",
+							"name": "10",
+							"longName": "GARE - BETA",
+							"color": "#A85F3E",
+							"textColor": "#FFFFFF",
+							"onDemand": false
+						},
+						{
+							"id": "RN",
+							"name": "N",
+							"longName": "NAVETTE",
+							"color": "#1F6FB2",
+							"textColor": "#FFFFFF",
+							"onDemand": false
+						},
+						{
+							"id": "R1A",
+							"name": "1A",
+							"longName": "ALPHA A LA DEMANDE",
+							"color": "#009DE0",
+							"textColor": "#FFFFFF",
+							"onDemand": true
+						}
+					],
+					"timetable": {
+						"validFrom": "2026-09-01",
+						"validTo": "2027-08-31",
+						"expired": false
+					}
+				}
+			},
+			{
+				"path": "/lines/R1",
+				"status": 200,
+				"body": {
+					"line": {
+						"id": "R1",
+						"name": "1",
+						"longName": "ALPHA - ŒUVRE",
+						"color": "#F29400",
+						"textColor": "#000000",
+						"onDemand": false
+					},
+					"directions": [
+						{
+							"direction": "0",
+							"terminus": "L’ŒUVRE",
+							"stops": [
+								{
+									"id": "S:A",
+									"name": "ALPHA",
+									"lat": 48.3,
+									"lon": 4.07,
+									"platform": "A1"
+								},
+								{
+									"id": "S:B",
+									"name": "BETA",
+									"lat": 48.301,
+									"lon": 4.07,
+									"platform": "B1"
+								},
+								{
+									"id": "C1",
+									"name": "MAIRIE, CENTRE",
+									"lat": 48.302,
+									"lon": 4.07,
+									"platform": "C1"
+								},
+								{
+									"id": "D1",
+									"name": "L’ŒUVRE",
+									"lat": 48.303,
+									"lon": 4.07,
+									"platform": "D1"
+								}
+							]
+						},
+						{
+							"direction": "1",
+							"terminus": "ALPHA",
+							"stops": [
+								{
+									"id": "D1",
+									"name": "L’ŒUVRE",
+									"lat": 48.303,
+									"lon": 4.07,
+									"platform": "D1"
+								},
+								{
+									"id": "C1",
+									"name": "MAIRIE, CENTRE",
+									"lat": 48.302,
+									"lon": 4.07,
+									"platform": "C1"
+								},
+								{
+									"id": "S:B",
+									"name": "BETA",
+									"lat": 48.301,
+									"lon": 4.07,
+									"platform": "B2"
+								},
+								{
+									"id": "S:A",
+									"name": "ALPHA",
+									"lat": 48.3,
+									"lon": 4.07,
+									"platform": "A1"
+								}
+							]
+						}
+					],
+					"timetable": {
+						"validFrom": "2026-09-01",
+						"validTo": "2027-08-31",
+						"expired": false
+					}
+				}
+			},
+			{
+				"path": "/lines/RH",
+				"status": 404
+			},
+			{
+				"path": "/stops?q=oeuvre",
+				"status": 200,
+				"body": {
+					"stops": [
+						{
+							"id": "D1",
+							"name": "L’ŒUVRE",
+							"lat": 48.303,
+							"lon": 4.07,
+							"lines": [
+								"R1"
+							]
+						}
+					],
+					"timetable": {
+						"validFrom": "2026-09-01",
+						"validTo": "2027-08-31",
+						"expired": false
+					}
+				}
+			},
+			{
+				"path": "/stops?q=EGLISE%20saint-re",
+				"status": 200,
+				"body": {
+					"stops": [
+						{
+							"id": "E1",
+							"name": "Église Saint-Rémy",
+							"lat": 48.31,
+							"lon": 4.08,
+							"lines": []
+						}
+					],
+					"timetable": {
+						"validFrom": "2026-09-01",
+						"validTo": "2027-08-31",
+						"expired": false
+					}
+				}
+			},
+			{
+				"path": "/stops?q=e",
+				"status": 200,
+				"body": {
+					"stops": [
+						{
+							"id": "E1",
+							"name": "Église Saint-Rémy",
+							"lat": 48.31,
+							"lon": 4.08,
+							"lines": []
+						},
+						{
+							"id": "S:B",
+							"name": "BETA",
+							"lat": 48.301,
+							"lon": 4.07,
+							"lines": [
+								"R1"
+							]
+						},
+						{
+							"id": "S:B2",
+							"name": "BETA",
+							"lat": 48.35,
+							"lon": 4.1,
+							"lines": []
+						},
+						{
+							"id": "D1",
+							"name": "L’ŒUVRE",
+							"lat": 48.303,
+							"lon": 4.07,
+							"lines": [
+								"R1"
+							]
+						},
+						{
+							"id": "C1",
+							"name": "MAIRIE, CENTRE",
+							"lat": 48.302,
+							"lon": 4.07,
+							"lines": [
+								"R1"
+							]
+						}
+					],
+					"timetable": {
+						"validFrom": "2026-09-01",
+						"validTo": "2027-08-31",
+						"expired": false
+					}
+				}
+			},
+			{
+				"path": "/stops?lat=48.3002&lon=4.07&radius=100",
+				"status": 200,
+				"body": {
+					"stops": [
+						{
+							"id": "S:A",
+							"name": "ALPHA",
+							"lat": 48.3,
+							"lon": 4.07,
+							"lines": [
+								"R1",
+								"R10",
+								"RN",
+								"R1A"
+							],
+							"distance": 22
+						},
+						{
+							"id": "S:B",
+							"name": "BETA",
+							"lat": 48.301,
+							"lon": 4.07,
+							"lines": [
+								"R1"
+							],
+							"distance": 89
+						}
+					],
+					"timetable": {
+						"validFrom": "2026-09-01",
+						"validTo": "2027-08-31",
+						"expired": false
+					}
+				}
+			},
+			{
+				"path": "/stops?lat=48.3",
+				"status": 400
+			},
+			{
+				"path": "/stops?limit=0",
+				"status": 400
+			},
+			{
+				"path": "/stops/S:B/departures?limit=2",
+				"status": 200,
+				"body": {
+					"stop": {
+						"id": "S:B",
+						"name": "BETA",
+						"lat": 48.301,
+						"lon": 4.07
+					},
+					"departures": [
+						{
+							"trip": "T1 : am",
+							"line": {
+								"id": "R1",
+								"name": "1",
+								"longName": "ALPHA - ŒUVRE",
+								"color": "#F29400",
+								"textColor": "#000000",
+								"onDemand": false
+							},
+							"direction": "0",
+							"terminus": "L’ŒUVRE",
+							"platform": "B1",
+							"sequence": 2,
+							"scheduled": "2026-10-16T08:10:00+02:00",
+							"time": "2026-10-16T08:12:00+02:00",
+							"delay": 120,
+							"realtime": true
+						},
+						{
+							"trip": "T2",
+							"line": {
+								"id": "R1",
+								"name": "1",
+								"longName": "ALPHA - ŒUVRE",
+								"color": "#F29400",
+								"textColor": "#000000",
+								"onDemand": false
+							},
+							"direction": "0",
+							"terminus": "L’ŒUVRE",
+							"platform": "B1",
+							"sequence": 2,
+							"scheduled": "2026-10-16T08:40:00+02:00",
+							"time": "2026-10-16T08:40:00+02:00",
+							"delay": null,
+							"realtime": false
+						}
+					],
+					"realtime": {
+						"updatedAt": "2026-10-16T08:05:00+02:00",
+						"age": 10,
+						"stale": false
+					},
+					"timetable": {
+						"validFrom": "2026-09-01",
+						"validTo": "2027-08-31",
+						"expired": false
+					}
+				}
+			},
+			{
+				"path": "/stops/S:B/departures?hours=25",
+				"status": 400
+			},
+			{
+				"path": "/stops/S:B/departures?line=R9",
+				"status": 400
+			},
+			{
+				"path": "/stops/B1/departures",
+				"status": 404
+			},
+			{
+				"path": "/trips/T1%20%3A%20am",
+				"status": 200,
+				"body": {
+					"trip": {
+						"id": "T1 : am",
+						"line": {
+							"id": "R1",
+							"name": "1",
+							"longName": "ALPHA - ŒUVRE",
+							"color": "#F29400",
+							"textColor": "#000000",
+							"onDemand": false
+						},
+						"direction": "0",
+						"terminus": "L’ŒUVRE",
+						"date": "2026-10-16",
+						"canceled": false,
+						"stops": [
+							{
+								"stop": {
+									"id": "S:A",
+									"name": "ALPHA",
+									"lat": 48.3,
+									"lon": 4.07
+								},
+								"platform": "A1",
+								"sequence": 1,
+								"scheduled": "2026-10-16T08:00:00+02:00",
+								"time": "2026-10-16T08:00:00+02:00",
+								"delay": null,
+								"realtime": false,
+								"status": "passed"
+							},
+							{
+								"stop": {
+									"id": "S:B",
+									"name": "BETA",
+									"lat": 48.301,
+									"lon": 4.07
+								},
+								"platform": "B1",
+								"sequence": 2,
+								"scheduled": "2026-10-16T08:10:00+02:00",
+								"time": "2026-10-16T08:12:00+02:00",
+								"delay": 120,
+								"realtime": true,
+								"status": "scheduled"
+							},
+							{
+								"stop": {
+									"id": "C1",
+									"name": "MAIRIE, CENTRE",
+									"lat": 48.302,
+									"lon": 4.07
+								},
+								"platform": "C1",
+								"sequence": 3,
+								"scheduled": "2026-10-16T08:20:00+02:00",
+								"time": "2026-10-16T08:20:00+02:00",
+								"delay": null,
+								"realtime": false,
+								"status": "skipped"
+							},
+							{
+								"stop": {
+									"id": "D1",
+									"name": "L’ŒUVRE",
+									"lat": 48.303,
+									"lon": 4.07
+								},
+								"platform": "D1",
+								"sequence": 4,
+								"scheduled": "2026-10-16T08:30:00+02:00",
+								"time": "2026-10-16T08:32:00+02:00",
+								"delay": 120,
+								"realtime": true,
+								"status": "scheduled"
+							}
+						]
+					},
+					"realtime": {
+						"updatedAt": "2026-10-16T08:05:00+02:00",
+						"age": 10,
+						"stale": false
+					},
+					"timetable": {
+						"validFrom": "2026-09-01",
+						"validTo": "2027-08-31",
+						"expired": false
+					}
+				}
+			},
+			{
+				"path": "/trips/H1",
+				"status": 404
+			},
+			{
+				"path": "/vehicles",
+				"status": 200,
+				"body": {
+					"vehicles": [
+						{
+							"id": "347",
+							"label": "347",
+							"line": {
+								"id": "R1",
+								"name": "1",
+								"longName": "ALPHA - ŒUVRE",
+								"color": "#F29400",
+								"textColor": "#000000",
+								"onDemand": false
+							},
+							"trip": "T1 : am",
+							"direction": "0",
+							"terminus": "L’ŒUVRE",
+							"lat": 48.3005,
+							"lon": 4.07,
+							"bearing": 90,
+							"speed": 8,
+							"status": "inTransit",
+							"stop": {
+								"id": "S:B",
+								"name": "BETA",
+								"lat": 48.301,
+								"lon": 4.07
+							},
+							"updatedAt": "2026-10-16T08:04:50+02:00"
+						}
+					],
+					"realtime": {
+						"updatedAt": "2026-10-16T08:05:00+02:00",
+						"age": 10,
+						"stale": false
+					}
+				}
+			},
+			{
+				"path": "/vehicles?line=R10",
+				"status": 200,
+				"body": {
+					"vehicles": [],
+					"realtime": {
+						"updatedAt": "2026-10-16T08:05:00+02:00",
+						"age": 10,
+						"stale": false
+					}
+				}
+			},
+			{
+				"path": "/alerts",
+				"status": 200,
+				"body": {
+					"alerts": [
+						{
+							"id": "a1",
+							"title": "Travaux",
+							"description": "Arrêt BETA reporté",
+							"url": "https://tcat.fr/",
+							"lines": [
+								"R1"
+							],
+							"stops": [
+								"S:B"
+							],
+							"periods": [
+								{
+									"start": "2026-10-16T06:00:00+02:00",
+									"end": "2026-10-16T20:00:00+02:00"
+								}
+							]
+						}
+					],
+					"realtime": {
+						"updatedAt": "2026-10-16T08:05:00+02:00",
+						"age": 10,
+						"stale": false
+					}
+				}
+			},
+			{
+				"path": "/nope",
+				"status": 404
+			}
+		]
+	}
+}
